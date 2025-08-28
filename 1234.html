@@ -1,0 +1,252 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Parallax — Portfolio Profissional</title>
+  <meta name="description" content="Site de demonstração com efeito parallax, animações e design profissional. Copie e cole no seu editor web.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- GSAP para animações avançadas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <style>
+    :root{
+      --bg:#05060a;
+      --glass: rgba(255,255,255,0.06);
+      --accent:#7C3AED;
+      --muted:rgba(255,255,255,0.65);
+      --max-width:1200px;
+      --gap:24px;
+      color: #e9eef8;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;background:var(--bg);margin:0}
+    a{color:inherit;text-decoration:none}/* Layout */
+.site{max-width:var(--max-width);margin:0 auto;padding:32px 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{font-weight:800;letter-spacing:0.6px}
+nav{display:flex;gap:18px;align-items:center}
+.btn{background:linear-gradient(90deg,var(--accent),#4f46e5);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 6px 18px rgba(124,58,237,0.18)}
+
+/* Hero */
+.hero{position:relative;height:85vh;min-height:560px;overflow:hidden;border-radius:18px;margin:18px 0}
+.layer{position:absolute;inset:0;background-position:center;background-size:cover;will-change:transform;}
+.layer.bg{filter:contrast(1.05) saturate(1.05) brightness(.96)}
+.layer.mid{mix-blend-mode:overlay;opacity:.9}
+.layer.fg{pointer-events:none}
+.overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,0.15),rgba(5,6,10,0.65));}
+
+.hero-content{position:relative;z-index:40;display:flex;flex-direction:column;justify-content:center;height:100%;padding:48px;max-width:720px}
+h1{font-size:clamp(36px,6vw,64px);margin:0 0 12px;line-height:1.02}
+p.lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+.cta-row{display:flex;gap:12px}
+
+/* Sections */
+section{padding:80px 0;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.card h3{margin:0 0 10px}
+.muted{color:var(--muted)}
+
+/* Gallery with subtle parallax tiles */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{height:320px;border-radius:14px;overflow:hidden;position:relative}
+.tile img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}
+.tile .caption{position:absolute;left:16px;bottom:16px;background:var(--glass);padding:8px 12px;border-radius:10px;font-weight:600}
+
+footer{padding:36px 0;text-align:center;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}.site{padding:20px}}
+@media (max-width:640px){.hero{height:75vh}.cards{grid-template-columns:1fr}.hero-content{padding:28px}}
+
+/* Micro-interactions */
+.link-underline{position:relative}
+.link-underline::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:linear-gradient(90deg,var(--accent),#06b6d4);transform:scaleX(0);transform-origin:left;transition:transform .36s cubic-bezier(.2,.8,.2,1)}
+.link-underline:hover::after{transform:scaleX(1)}
+
+/* Smooth scroll behaviour for modern browsers */
+html{scroll-behavior:smooth}
+
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">Parallax<span style="color:var(--accent)">Pro</span></div>
+      <nav>
+        <a class="link-underline" href="#sobre">Sobre</a>
+        <a class="link-underline" href="#portfolio">Portfolio</a>
+        <a class="link-underline" href="#contato">Contato</a>
+        <a class="btn" href="#portfolio">Ver trabalhos</a>
+      </nav>
+    </header><!-- HERO com camadas para parallax -->
+<main>
+  <section class="hero" id="top" aria-label="Seção principal">
+    <div class="layer bg" data-depth="0.12" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80');"></div>
+    <div class="layer mid" data-depth="0.28" style="background-image:linear-gradient(180deg, rgba(124,58,237,0.14), rgba(3,7,18,0.22)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80');"></div>
+    <div class="layer fg" data-depth="0.6" style="background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=80');opacity:.9;filter:contrast(.98) saturate(1.02);"></div>
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+      <h1>Design digital com movimento e intenção</h1>
+      <p class="lead">Site de apresentação com parallax multilayer, animações delicadas e micro‑interações. Ideal para portfolios e landing pages que exigem sofisticação.</p>
+      <div class="cta-row">
+        <a class="btn" href="#portfolio">Veja o portfolio</a>
+        <a class="link-underline" href="#sobre" style="align-self:center">Saiba mais</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="site" style="padding:0">
+      <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:300px">
+          <h2>Sobre este projeto</h2>
+          <p class="muted">Este modelo usa camadas com diferentes velocidades relativas à rolagem (parallax) e animações orquestradas por GSAP para garantir transições suaves e controladas, resultando numa perceção de profundidade e profissionalismo.</p>
+          <ul class="muted">
+            <li>Estrutura acessível e responsiva</li>
+            <li>Animações suaves e desempenho otimizado</li>
+            <li>Fácil personalização: troque imagens e textos</li>
+          </ul>
+        </div>
+        <div style="flex:1;min-width:300px">
+          <div class="cards">
+            <div class="card">
+              <h3>Profissionalismo</h3>
+              <p class="muted">Tipografia, espaçamento e hierarquia visual pensados para transmitir confiança.</p>
+            </div>
+            <div class="card">
+              <h3>Performance</h3>
+              <p class="muted">Parallax calculado com requestAnimationFrame e uso moderado de efeitos para manter alta frame rate.</p>
+            </div>
+            <div class="card">
+              <h3>UX refinada</h3>
+              <p class="muted">Micro-interações orientam o utilizador sem poluir a experiência.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Gallery -->
+  <section id="portfolio">
+    <div class="site" style="padding:0">
+      <h2>Portfolio</h2>
+      <p class="muted">Alguns exemplos de composição visual com efeito parallax local nas tiles.</p>
+      <div class="gallery" style="margin-top:18px">
+        <div class="tile" data-tilt data-speed="0.14">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1400&q=80" alt="Paisagem 1">
+          <div class="caption">Paisagem minimal</div>
+        </div>
+        <div class="tile" data-tilt data-speed="0.18">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" alt="Paisagem 2">
+          <div class="caption">Arquitetura contemporânea</div>
+        </div>
+        <div class="tile" data-tilt data-speed="0.22">
+          <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=1400&q=80" alt="Paisagem 3">
+          <div class="caption">Natureza urbana</div>
+        </div>
+        <div class="tile" data-tilt data-speed="0.12">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1400&q=80" alt="Paisagem 4">
+          <div class="caption">Luz & textura</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Callout -->
+  <section style="background:linear-gradient(90deg,rgba(124,58,237,0.06),rgba(6,182,212,0.04));margin-top:24px;border-radius:12px;padding:48px">
+    <div class="site" style="padding:0;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+      <div style="flex:1;min-width:260px">
+        <h2>Pronto para transformar a sua presença digital?</h2>
+        <p class="muted">Personalize imagens, substitua textos e publique. O código foi escrito para ser limpo e modular.</p>
+      </div>
+      <div style="flex:0 0 220px">
+        <a class="btn" href="#contato">Contacte-me</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contato -->
+  <section id="contato">
+    <div class="site" style="padding:0">
+      <h2>Contato</h2>
+      <p class="muted">Email: exemplo@dominio.com • Telefone: +244 900 000 000</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © <span id="ano"></span> ParallaxPro — Design & Motion
+</footer>
+
+  </div>  <script>
+    // Atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // PARALLAX multilayer (usa data-depth nos elementos .layer)
+    (function(){
+      const layers = document.querySelectorAll('.hero .layer');
+      let lastY = 0;
+      function onScroll(){
+        const scrolled = window.scrollY || window.pageYOffset;
+        // anima suavemente para evitar saltos
+        lastY += (scrolled - lastY) * 0.08;
+        layers.forEach(layer=>{
+          const depth = parseFloat(layer.dataset.depth) || 0.2;
+          const movement = (lastY * depth);
+          layer.style.transform = `translate3d(0, ${movement}px, 0) scale(${1 + depth*0.02})`;
+        });
+        requestAnimationFrame(onScroll);
+      }
+      requestAnimationFrame(onScroll);
+    })();
+
+    // Pequeno efeito tilt nas tiles usando movimento do mouse
+    (function(){
+      const tiles = document.querySelectorAll('.tile');
+      tiles.forEach(tile=>{
+        const img = tile.querySelector('img');
+        const speed = parseFloat(tile.dataset.speed) || 0.12;
+        tile.addEventListener('mousemove', e=>{
+          const rect = tile.getBoundingClientRect();
+          const px = (e.clientX - rect.left)/rect.width - 0.5; // -0.5 .. 0.5
+          const py = (e.clientY - rect.top)/rect.height - 0.5;
+          const rx = (-py * 8).toFixed(2);
+          const ry = (px * 10).toFixed(2);
+          tile.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg})`;
+          img.style.transform = `translate3d(${px * speed * -40}px, ${py * speed * -40}px, 0) scale(1.06)`;
+        });
+        tile.addEventListener('mouseleave', ()=>{
+          tile.style.transform = '';
+          img.style.transform = 'scale(1.08)';
+        });
+      });
+    })();
+
+    // Animações orquestradas com GSAP (quando disponível)
+    window.addEventListener('load', ()=>{
+      if(window.gsap && window.ScrollTrigger){
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from('.hero-content h1', {y:40,opacity:0,duration:1.1,ease:'power3.out'});
+        gsap.from('.hero-content p', {y:24,opacity:0,duration:.9,delay:.15});
+        gsap.utils.toArray('.card').forEach((el,i)=>{
+          gsap.from(el,{y:24,opacity:0,duration:.9,delay:0.12*i,scrollTrigger:{trigger:el,start:'top 85%'}});
+        });
+        gsap.utils.toArray('.tile').forEach((el)=>{
+          gsap.from(el.querySelector('img'),{scale:1.12,duration:1.8,scrollTrigger:{trigger:el,start:'top 90%'}});
+        });
+      }
+    });
+
+    // Degradação graciosa: se GSAP não carregou, os efeitos continuam básicos.
+  </script></body>
+</html>
